@@ -225,8 +225,45 @@ class MultiModalTrainCollator:
         return (query_inputs, query_masks, query_mm), (passage_inputs, passage_masks, passage_mm)
 
 
+class ComposedToSingleModalityCollator(MultiModalTrainCollator):
+    """Provide composed inputs and their single-modality views for MCA."""
+
+    def _build_single_modality_inputs(self, input_dicts, modality):
+        input_dicts = [
+            {"prompt": item.get("prompt") or None, modality: item.get(modality)}
+            for item in input_dicts
+        ]
+        inputs, messages, _ = self._build_inputs_from_mm_dicts(
+            input_dicts, max_text_len=self.data_args.max_text_len
+        )
+        assert "input_ids" in inputs
+        return inputs, _build_modality_mapping_from_messages(
+            messages, device=inputs["input_ids"].device
+        )
+
+    def __call__(self, features):
+        (query_inputs, query_masks, query_mm), (passage_inputs, passage_masks, passage_mm) = (
+            super().__call__(features)
+        )
+        batch = {
+            "query_composed": (query_inputs, query_mm),
+            "query_masks": query_masks,
+            "passage_composed": (passage_inputs, passage_mm),
+            "passage_masks": passage_masks,
+        }
+        queries = [f[0] for f in features]
+        passages = [f[1] for f in features]
+        for modality in ("text", "image", "video", "audio"):
+            batch[f"query_{modality}_only"] = self._build_single_modality_inputs(queries, modality)
+            batch[f"passage_{modality}_only"] = self._build_single_modality_inputs(
+                passages, modality
+            )
+        return batch
+
+
 COLLATOR_DICT = {
     "base": MultiModalTrainCollator,
+    "mca": ComposedToSingleModalityCollator,
     "custom_lora": MultiModalTrainCollator,
 }
 

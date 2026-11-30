@@ -135,5 +135,8 @@ class TevatronTrainingArguments(TrainingArguments):
     gc_q_chunk_size: int = field(default=4)
     gc_p_chunk_size: int = field(default=4)
 
-    # options: base, custom_lora
+    # options: base, custom_lora, mca
     training_component: str = field(default="base")
+    # mca options
+    mca_alpha: float = field(default=0.01)
+    mca_beta: float = field(default=0.01)

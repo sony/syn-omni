@@ -1,8 +1,10 @@
 from .gc_trainer import GradCacheTrainer
+from .mca_trainer import MCAGradCacheTrainer
 
 TRAINER_DICT = {
     # "base": TevatronTrainer,
     "base": GradCacheTrainer,
+    "mca": MCAGradCacheTrainer,
     "custom_lora": GradCacheTrainer,
 }
 

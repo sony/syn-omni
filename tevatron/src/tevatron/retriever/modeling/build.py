@@ -2,6 +2,7 @@ from .dense import CustomLoRA_MMDenseModel, MultiModalDenseModel
 
 MODEL_DICT = {
     "base": MultiModalDenseModel,
+    "mca": MultiModalDenseModel,
     "custom_lora": CustomLoRA_MMDenseModel,
 }
 

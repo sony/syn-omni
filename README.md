@@ -94,6 +94,12 @@ bash scripts/syn_omni_3b.sh
 
 Checkpoints are saved to `$OUTPUT_BASEDIR/<model>/checkpoints` (e.g. `syn-omni-3b/checkpoints`).
 
+### MCA
+
+This repository also includes an implementation of [MCA](https://aclanthology.org/2026.emnlp-main.246/), which studies how models use individual modalities in composed retrieval. Syn-Omni continues this line of research by focusing on modality specialization and collaboration in omnimodal embeddings.
+
+To train MCA 3B, run `bash scripts/mca_3b.sh` from `tevatron/`.
+
 ### GPU Memory
 
 - 3B: 80GB per GPU recommended; the default `--gc_q_chunk_size` / `--gc_p_chunk_size` also fit 40GB.
@@ -175,5 +181,15 @@ Evaluation (`vlm2vec_eval/`):
   booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},
   pages={24889--24915},
   year={2026}
+}
+
+@inproceedings{wu-etal-2026-mca,
+  title={{MCA}: Modality Composition Awareness for Robust Composed Multimodal Retrieval},
+  author={Wu, Qiyu and Cui, Shuyang and Hayakawa, Satoshi and Wang, Wei-Yao and Wakaki, Hiromi and Mitsufuji, Yuki},
+  booktitle={Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
+  pages={5612--5628},
+  year={2026},
+  url={https://aclanthology.org/2026.emnlp-main.246/},
+  doi={10.18653/2026.emnlp-main.246}
 }
 ```
