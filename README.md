@@ -96,7 +96,7 @@ Checkpoints are saved to `$OUTPUT_BASEDIR/<model>/checkpoints` (e.g. `syn-omni-3
 
 ### MCA
 
-This repository also includes an implementation of [MCA (ACL 2026 Main)](https://aclanthology.org/2026.emnlp-main.246/), which studies how models use individual modalities in composed retrieval. Syn-Omni continues this line of research by focusing on modality specialization and collaboration in omnimodal embeddings.
+This repository also includes an implementation of [MCA (EMNLP 2026 Main)](https://aclanthology.org/2026.emnlp-main.246/), which studies how models use individual modalities in composed retrieval. Syn-Omni continues this line of research by focusing on modality specialization and collaboration in omnimodal embeddings.
 
 To train MCA 3B, run `bash scripts/mca_3b.sh` from `tevatron/`.
 
